@@ -1,0 +1,351 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadhav Arts — Mobile 3D Experience</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ce2d62958bd9a6d1===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-ink-black': '#111318',
+        'warm-ivory': '#F5F2EC',
+        'pure-white': '#FFFFFF',
+        'electric-orange': '#FF5B36',
+        'soft-charcoal': '#26282E',
+        'muted-grey': '#92939A',
+        'accent': '#FF5B36',
+        'on-accent': '#111318',
+        'accent-hover': '#E04826',
+        'light-primary': '#111318',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#26282E',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F5F2EC',
+        'light-on-surface': '#111318',
+        'light-surface-variant': '#EAE7E1',
+        'light-on-surface-variant': '#474744',
+        'light-surface-container': '#EAE7E1',
+        'light-surface-container-low': '#F0EDE6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-outline': '#70706D',
+        'light-outline-variant': '#C8C6C2',
+        'dark-primary': '#FF5B36',
+        'dark-on-primary': '#111318',
+        'dark-surface': '#111318',
+        'dark-on-surface': '#F5F2EC',
+        'dark-surface-container': '#26282E',
+        'dark-on-surface-variant': '#C4C5CC',
+        'dark-outline': '#3A3D45',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .plinth-3d { box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08); }
+    .vinyl-peel { clip-path: polygon(0 0, 100% 100%, 0 100%); }
+  </style>
+</head>
+<body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased pb-20">
+
+  <!-- SECTION 01 — MOBILE DARK HEADER -->
+  <header class="sticky top-0 z-40 bg-dark-surface text-pure-white border-b border-dark-outline">
+    <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <a href="#home" class="flex items-center gap-gutter-xs">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-accent"></span>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-pure-white">JADHAV ARTS</span>
+      </a>
+      <div class="flex items-center gap-gutter-xs">
+        <a href="#contact" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-accent text-on-accent">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Contact Us</span>
+        </a>
+        <button id="open-mobile-drawer" type="button" aria-label="Open menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-dark-outline bg-dark-surface-container text-pure-white">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 02 — CINEMATIC 3D HERO (MOBILE) -->
+    <section id="home" class="bg-dark-surface text-dark-on-surface px-gutter-md pt-gutter-lg pb-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-sm">
+        <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-variant">Vita, Maharashtra · Printing Studio</span>
+        <h1 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-pure-white text-balance">
+          Make Your Mark. We&#39;ll Print It.
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+          Custom nameplates, vehicle stickers, posters and advertising banners. Bringing your ideas to life through print in Vita.
+        </p>
+      </div>
+
+      <!-- Simplified 3D Layered Product Stack -->
+      <div class="grid grid-cols-12 gap-gutter-sm">
+        <div class="col-span-7 bg-dark-surface-container border-b-2 border-r-2 border-dark-outline rounded-md p-1.5 plinth-3d">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrClhdl4PRgEypt0MPkmFcjvcn87uMJ2QGu7hFHVi9fNuJv9ek491EpOwgSZR4QfD1pMJVJPvCbh1FBbR1WyIQxyMw4HAqYbdZmSFZorQZLB0Sr9Ex-rVWYYKes1-cQgl7NnDi24CnsGNinNgDuSo1ImOjs5OXQaDz4Psuo_xYy6HpUXyk5IWnReXbfZuCjP6UZigzqJrYkvHZpVkS1uQihJjDNXotyNu4Pq6girO0PyDBBflfa6CmMnbyVm" alt="Custom white nameplate" class="w-full h-48 object-cover rounded" fetchpriority="high" data-stitch-original-src="823d64e062106aa6===../../uploads/screenshot-2026-12-17-at-6-07-59-pm-33b5cc.png">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-pure-white block pt-1.5 px-1">Nameplates</span>
+        </div>
+        <div class="col-span-5 flex flex-col gap-gutter-sm">
+          <div class="bg-dark-surface-container border-b-2 border-r-2 border-dark-outline rounded-md p-1.5 plinth-3d">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCOF9q6MxRwW39Ylea885xV7Qam_LeWToadZt82thUMiEbfhRjshWRjTL_DM1l81XtC7U5gmnSWPeVcjV2mgXqsJ14562lFPs8t2VyUMmzpyNI8gXgfRD9US6pHwUGzxHgXVkwirbdOXMbnw5RBJlcfC1MmOsXGeRVGbu-imKmsvJPefDIPBJ1yjiDABYUgnhOB2VTfNx1kRTHQOU9wyRMaSDYrv1LOfpew8T3xyQ8FDUOdsCZLDUSq2_cN" alt="Die-cut custom vehicle stickers and decals including Drive Your Style, Adventure, 4x4, Sports, and personalised name lettering" class="w-full h-20 object-cover rounded" fetchpriority="high" data-stitch-original-src="cb64f8c018cde7b7===../../uploads/screenshot-2026-12-17-at-6-39-15-pm-9d0ecb.png">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-pure-white block pt-1 px-1">Stickers</span>
+          </div>
+          <div class="bg-dark-surface-container border-b-2 border-r-2 border-dark-outline rounded-md p-1.5 plinth-3d">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAsH-DxIJ6vKuH-BU-JYHJk3nTptJE7PaLdtLFJYEK-PIi44XEA2b6pwBg2HwtQYaFwOelkSxkETXSYidOopkruWKfbAD72Ft7Ucob_mNbaoB1kAZ2XLl1O5a29foZ5RyYATzIKqT8OGSGBKpOixY_qVRVp_w2DeiLK1vKIhdx7b_sE4lh5bm21q5Y-j1ROE3BpTsKbc2kqrIP2jMMFf1XqEoU83PKIVjqTTSmnFecNnHfnUvDBkRT0RNP" alt="Large-format poster printing" class="w-full h-20 object-cover rounded" fetchpriority="high" data-stitch-original-src="91440fc025277503===../../uploads/screenshot-2026-12-17-at-6-03-04-pm-5982a8.png">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-pure-white block pt-1 px-1">Banners</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <a href="#work" class="inline-flex items-center justify-center py-3 rounded-full bg-accent text-on-accent">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Work</span>
+        </a>
+        <a href="#contact" class="inline-flex items-center justify-center py-3 rounded-full border border-dark-outline bg-dark-surface-container text-pure-white">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Contact Us</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 03 — TRUST & GOOGLE RATING -->
+    <section class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div>
+        <div class="flex items-center gap-1">
+          <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface tabular-nums">4.6</span>
+          <span class="material-symbols-outlined text-title-lg text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">10 Google reviews · Vita</span>
+      </div>
+      <a href="https://maps.google.com/?q=Jadhav+Arts,+Pandurang+Complex,+Vita+-+Karad+Road,+Vita,+Maharashtra+415311" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-light-outline-variant">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Listing</span>
+      </a>
+    </section>
+
+    <!-- SECTION 04 — WHAT WE CREATE -->
+    <section id="services" class="bg-light-surface px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+      <div>
+        <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">What We Create</span>
+        <h2 data-design-text-token="display-md-mobile" class="font-headline text-display-md-mobile text-light-on-surface mt-1">
+          Ideas Worth Making Real.
+        </h2>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <a href="#nameplates" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Nameplates</h3>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">House &amp; shop</span>
+        </a>
+        <a href="#stickers" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Stickers</h3>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Bikes &amp; cars</span>
+        </a>
+        <a href="#posters-banners" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Posters</h3>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Promotional</span>
+        </a>
+        <a href="#posters-banners" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Banners</h3>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Large format</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 05 — NAMEPLATES -->
+    <section id="nameplates" class="bg-dark-surface text-dark-on-surface px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+      <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-accent">Signature Nameplates</span>
+      <h2 data-design-text-token="display-md-mobile" class="font-headline text-display-md-mobile text-pure-white">Give Your Space Its Identity.</h2>
+      <div class="bg-dark-surface-container border-b-2 border-r-2 border-dark-outline rounded-md p-1.5 plinth-3d">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrClhdl4PRgEypt0MPkmFcjvcn87uMJ2QGu7hFHVi9fNuJv9ek491EpOwgSZR4QfD1pMJVJPvCbh1FBbR1WyIQxyMw4HAqYbdZmSFZorQZLB0Sr9Ex-rVWYYKes1-cQgl7NnDi24CnsGNinNgDuSo1ImOjs5OXQaDz4Psuo_xYy6HpUXyk5IWnReXbfZuCjP6UZigzqJrYkvHZpVkS1uQihJjDNXotyNu4Pq6girO0PyDBBflfa6CmMnbyVm" alt="Custom JADHAV nameplate" class="w-full h-52 object-cover rounded" loading="lazy" data-stitch-original-src="823d64e062106aa6===../../uploads/screenshot-2026-12-17-at-6-07-59-pm-33b5cc.png">
+      </div>
+      <a href="https://wa.me/919423809481?text=Hello%20Jadhav%20Arts%2C%20I%20would%20like%20to%20explore%20nameplates." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 py-3 rounded-full bg-accent text-on-accent">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Nameplates</span>
+      </a>
+    </section>
+
+    <!-- SECTION 06 — VEHICLE STICKERS -->
+    <section id="stickers" class="bg-light-surface px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+      <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Vehicle Stickers</span>
+      <h2 data-design-text-token="display-md-mobile" class="font-headline text-display-md-mobile text-light-on-surface">Your Ride. Your Style.</h2>
+      <div class="relative bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-1.5 overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCOF9q6MxRwW39Ylea885xV7Qam_LeWToadZt82thUMiEbfhRjshWRjTL_DM1l81XtC7U5gmnSWPeVcjV2mgXqsJ14562lFPs8t2VyUMmzpyNI8gXgfRD9US6pHwUGzxHgXVkwirbdOXMbnw5RBJlcfC1MmOsXGeRVGbu-imKmsvJPefDIPBJ1yjiDABYUgnhOB2VTfNx1kRTHQOU9wyRMaSDYrv1LOfpew8T3xyQ8FDUOdsCZLDUSq2_cN" alt="Die-cut custom vehicle stickers and decals including Drive Your Style, Adventure, 4x4, Sports, and personalised name lettering" class="w-full h-48 object-cover rounded" loading="lazy" data-stitch-original-src="cb64f8c018cde7b7===../../uploads/screenshot-2026-12-17-at-6-39-15-pm-9d0ecb.png">
+        <div class="absolute bottom-0 right-0 w-8 h-8 bg-accent vinyl-peel" aria-hidden="true"></div>
+      </div>
+      <a href="https://wa.me/919423809481?text=Hello%20Jadhav%20Arts%2C%20I%20would%20like%20to%20explore%20custom%20stickers." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 py-3 rounded-full bg-light-primary text-light-on-primary">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Custom Stickers</span>
+      </a>
+    </section>
+
+    <!-- SECTION 07 — POSTERS & BANNERS -->
+    <section id="posters-banners" class="bg-light-surface-container px-gutter-md py-gutter-xl border-y border-light-outline-variant flex flex-col gap-gutter-md">
+      <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Posters &amp; Banners</span>
+      <h2 data-design-text-token="display-md-mobile" class="font-headline text-display-md-mobile text-light-on-surface">Make Your Message Stand Out.</h2>
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-1.5">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAsH-DxIJ6vKuH-BU-JYHJk3nTptJE7PaLdtLFJYEK-PIi44XEA2b6pwBg2HwtQYaFwOelkSxkETXSYidOopkruWKfbAD72Ft7Ucob_mNbaoB1kAZ2XLl1O5a29foZ5RyYATzIKqT8OGSGBKpOixY_qVRVp_w2DeiLK1vKIhdx7b_sE4lh5bm21q5Y-j1ROE3BpTsKbc2kqrIP2jMMFf1XqEoU83PKIVjqTTSmnFecNnHfnUvDBkRT0RNP" alt="Large-format poster printing" class="w-full h-48 object-cover rounded" loading="lazy" data-stitch-original-src="91440fc025277503===../../uploads/screenshot-2026-12-17-at-6-03-04-pm-5982a8.png">
+      </div>
+      <a href="https://wa.me/919423809481?text=Hello%20Jadhav%20Arts%2C%20I%20would%20like%20to%20enquire%20about%20printing." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 py-3 rounded-full bg-light-primary text-light-on-primary">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Enquire About Printing</span>
+      </a>
+    </section>
+
+    <!-- SECTION 08 — PORTFOLIO -->
+    <section id="work" class="bg-light-surface px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+      <div>
+        <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Portfolio</span>
+        <h2 data-design-text-token="display-md-mobile" class="font-headline text-display-md-mobile text-light-on-surface mt-1">Made to Be Seen.</h2>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrClhdl4PRgEypt0MPkmFcjvcn87uMJ2QGu7hFHVi9fNuJv9ek491EpOwgSZR4QfD1pMJVJPvCbh1FBbR1WyIQxyMw4HAqYbdZmSFZorQZLB0Sr9Ex-rVWYYKes1-cQgl7NnDi24CnsGNinNgDuSo1ImOjs5OXQaDz4Psuo_xYy6HpUXyk5IWnReXbfZuCjP6UZigzqJrYkvHZpVkS1uQihJjDNXotyNu4Pq6girO0PyDBBflfa6CmMnbyVm" alt="Custom nameplate sample" class="w-full h-48 object-cover rounded-md border border-light-outline-variant" loading="lazy" data-stitch-original-src="823d64e062106aa6===../../uploads/screenshot-2026-12-17-at-6-07-59-pm-33b5cc.png">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCOF9q6MxRwW39Ylea885xV7Qam_LeWToadZt82thUMiEbfhRjshWRjTL_DM1l81XtC7U5gmnSWPeVcjV2mgXqsJ14562lFPs8t2VyUMmzpyNI8gXgfRD9US6pHwUGzxHgXVkwirbdOXMbnw5RBJlcfC1MmOsXGeRVGbu-imKmsvJPefDIPBJ1yjiDABYUgnhOB2VTfNx1kRTHQOU9wyRMaSDYrv1LOfpew8T3xyQ8FDUOdsCZLDUSq2_cN" alt="Die-cut custom vehicle stickers and decals including Drive Your Style, Adventure, 4x4, Sports, and personalised name lettering" class="w-full h-44 object-cover rounded-md border border-light-outline-variant" loading="lazy" data-stitch-original-src="cb64f8c018cde7b7===../../uploads/screenshot-2026-12-17-at-6-39-15-pm-9d0ecb.png">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwQpkoTuIoMy-nw3krh_X_2uXA6mQ0NUP36s61nl3QG28t0C4R8kpH3uCsHvLFoELsycG6Ft4cIBW3UBsbICF9R-efsagosi7SguHjIJiH1F7qIJ_A5iiXQrJ0CBJBmRMKQs363XaYsMSnt4pG_dUfbeCBZLn5KmZ9_PPitXWxwmtxg0yQyDJK2rUAU_QVbXbZZBoqLqaJtwY-0N7T-1EGuRGLAXctlA3gc7IxHAYPgfdysmOiMLT9CphT" alt="Jadhav Arts display signboard" class="w-full h-40 object-cover rounded-md border border-light-outline-variant" loading="lazy" data-stitch-original-src="2b23a76881d2ee7c===../../uploads/image-8eea21.png">
+      </div>
+    </section>
+
+    <!-- SECTION 09 — ABOUT -->
+    <section id="about" class="bg-light-surface-container px-gutter-md py-gutter-xl border-y border-light-outline-variant flex flex-col gap-gutter-sm">
+      <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">About Jadhav Arts</span>
+      <h2 data-design-text-token="display-md-mobile" class="font-headline text-display-md-mobile text-light-on-surface">Creative Ideas. Real-World Prints.</h2>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+        A digital printing and personalised visual-products business in Vita creating nameplates, vehicle stickers, posters, and banners.
+      </p>
+    </section>
+
+    <!-- SECTION 10 — CONTACT -->
+    <section id="contact" class="bg-light-surface px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+      <h2 data-design-text-token="display-md-mobile" class="font-headline text-display-md-mobile text-light-on-surface">Have Something in Mind? Let&#39;s Print It.</h2>
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Jadhav Arts</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pandurang Complex, Vita - Karad Road, Opposite Harsh Home Appliances, Vita, Maharashtra 415311.</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">9:30 AM – 7:30 PM · Saturday: Closed (provisional)</p>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="tel:+919423809481" class="inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-light-primary text-light-on-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Call Now</span>
+        </a>
+        <a href="https://wa.me/919423809481?text=Hello%20Jadhav%20Arts%2C%20I%20would%20like%20to%20enquire%20about%20your%20printing%20services." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-accent text-on-accent">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">WhatsApp Now</span>
+        </a>
+        <a href="https://maps.google.com/?q=Pandurang+Complex,+Vita+-+Karad+Road,+Opposite+Harsh+Home+Appliances,+Vita,+Maharashtra+415311" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 py-3.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Directions</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 11 — DARK FOOTER -->
+  <footer class="bg-dark-surface text-dark-on-surface px-gutter-md py-gutter-xl border-t border-dark-outline flex flex-col gap-gutter-sm">
+    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-pure-white">JADHAV ARTS</span>
+    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Pandurang Complex, Vita - Karad Road, Vita, Maharashtra 415311.</p>
+    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">© 2026 Jadhav Arts, Vita.</span>
+  </footer>
+
+  <!-- Sticky Bottom Action Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-40 bg-dark-surface border-t border-dark-outline px-gutter-md py-gutter-sm grid grid-cols-2 gap-gutter-sm">
+    <a href="tel:+919423809481" class="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-dark-surface-container text-pure-white border border-dark-outline">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+      <span data-design-text-token="label-lg" class="font-label text-label-lg">Call</span>
+    </a>
+    <a href="https://wa.me/919423809481?text=Hello%20Jadhav%20Arts%2C%20I%20would%20like%20to%20enquire%20about%20your%20printing%20services." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-accent text-on-accent">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+      <span data-design-text-token="label-lg" class="font-label text-label-lg">WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-drawer" class="m-0 ml-auto h-full max-w-xs w-full bg-dark-surface text-pure-white border-l border-dark-outline p-gutter-lg">
+    <header class="flex items-center justify-between pb-gutter-md border-b border-dark-outline">
+      <h2 class="font-headline text-headline-sm text-pure-white">JADHAV ARTS</h2>
+      <button id="close-mobile-drawer" type="button" aria-label="Close menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-dark-outline text-pure-white">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="mt-gutter-lg flex flex-col gap-gutter-md">
+      <a href="#home" class="drawer-link font-title text-title-lg text-pure-white">Home</a>
+      <a href="#services" class="drawer-link font-title text-title-lg text-pure-white">Services</a>
+      <a href="#work" class="drawer-link font-title text-title-lg text-pure-white">Our Work</a>
+      <a href="#about" class="drawer-link font-title text-title-lg text-pure-white">About</a>
+      <a href="#contact" class="drawer-link font-title text-title-lg text-pure-white">Contact</a>
+    </nav>
+  </dialog>
+
+  <script>
+    (function () {
+      const drawer = document.getElementById('mobile-drawer');
+      document.getElementById('open-mobile-drawer').addEventListener('click', () => drawer.showModal());
+      document.getElementById('close-mobile-drawer').addEventListener('click', () => drawer.close());
+      document.querySelectorAll('.drawer-link').forEach((l) => l.addEventListener('click', () => drawer.close()));
+    })();
+  </script>
+
+
+</body></html>

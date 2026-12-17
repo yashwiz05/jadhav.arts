@@ -1,0 +1,6 @@
+{
+  "name": "Jadhav Arts",
+  "description": "Custom nameplates, vehicle stickers, posters, and advertising banners printed in Vita, Maharashtra.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
