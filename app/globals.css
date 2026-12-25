@@ -1,39 +1,171 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 @theme inline {
-  --font-display: var(--font-display), var(--font-devanagari), sans-serif;
-  --font-sans: var(--font-body), var(--font-devanagari), sans-serif;
-  --font-mono: var(--font-mono), monospace;
+  --font-display: var(--font-display), var(--font-devanagari), "Outfit", system-ui, sans-serif;
+  --font-sans: var(--font-body), var(--font-devanagari), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-devanagari: var(--font-devanagari), "Noto Sans Devanagari", system-ui, sans-serif;
 }
 
-.plinth-3d {
-  box-shadow:
-    0 24px 55px -15px rgba(0, 0, 0, 0.85),
-    0 8px 20px -8px rgba(0, 0, 0, 0.65),
-    0 0 0 1px rgba(212, 180, 117, 0.22),
-    inset 0 1px 0 rgba(246, 240, 230, 0.06);
+@layer base {
+  html {
+    background-color: #efefeb;
+    color: #0a0b0f;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0a0b0f;
+    color: #f6f0e6;
+    font-feature-settings: "ss01" on, "cv01" on;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), var(--font-devanagari), "Outfit", system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
 }
 
-.plinth-3d-light {
-  box-shadow:
-    0 20px 44px -14px rgba(0, 0, 0, 0.72),
-    0 6px 16px -6px rgba(0, 0, 0, 0.52),
-    0 0 0 1px rgba(212, 180, 117, 0.2),
-    inset 0 1px 0 rgba(246, 240, 230, 0.05);
-}
-
-.studio-stage-glow {
+/* Subtle architectural drafting grid on light stage */
+.drafting-grid-light {
+  background-color: #efefeb;
   background-image:
-    radial-gradient(ellipse 68% 52% at 74% 22%, rgba(212, 180, 117, 0.14), transparent 70%),
-    radial-gradient(ellipse 55% 45% at 18% 82%, rgba(249, 115, 22, 0.12), transparent 70%);
+    linear-gradient(rgba(10, 11, 15, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 11, 15, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-.vinyl-peel {
-  clip-path: polygon(0 0, 100% 100%, 0 100%);
+/* Subtle blueprint grid on dark stage */
+.drafting-grid-dark {
+  background-color: #0a0b0f;
+  background-image:
+    linear-gradient(rgba(255, 90, 0, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 90, 0, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Faint matte paper grain */
+.studio-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Infinite horizontal marquee ticker */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Diagonal metallic sheen on dark cards */
+.metallic-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.metallic-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 90, 0, 0.12) 47%,
+    rgba(246, 240, 230, 0.15) 51%,
+    rgba(212, 180, 117, 0.09) 55%,
+    transparent 66%
+  );
+  transform: translate3d(-75%, 0, 0);
+  transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 5;
+}
+
+.metallic-sheen:hover::after {
+  transform: translate3d(75%, 0, 0);
+}
+
+/* Suspended tag gentle sway */
+@keyframes gentle-sway {
+  0%, 100% {
+    transform: rotate(-3.2deg);
+  }
+  50% {
+    transform: rotate(3.2deg);
+  }
+}
+
+.sway-pendulum {
+  transform-origin: 50% 0%;
+  animation: gentle-sway 5.2s ease-in-out infinite;
+}
+
+.gallery-plinth {
+  position: relative;
+  background: linear-gradient(165deg, #161820 0%, #101217 55%, #0c0e13 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 48px -22px rgba(0, 0, 0, 0.88);
+  transition:
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-plinth:hover {
+  border-color: rgba(255, 90, 0, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 90, 0, 0.25),
+    0 32px 60px -24px rgba(0, 0, 0, 0.94),
+    0 0 36px -14px rgba(255, 90, 0, 0.32);
+}
+
+.perspective-stage {
+  perspective: 1200px;
+}
+
+:focus-visible {
+  outline: 2px solid #ff5a00;
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .marquee-track,
+  .sway-pendulum {
+    animation: none;
+  }
+  .metallic-sheen::after {
+    display: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

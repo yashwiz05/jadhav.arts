@@ -1,25 +1,10 @@
-import Navbar from '@/components/Navbar';
-import HeroSection from '@/components/HeroSection';
-import RatingStrip from '@/components/RatingStrip';
-import ServicesSection from '@/components/ServicesSection';
-import ProductShowcases from '@/components/ProductShowcases';
-import PortfolioSection from '@/components/PortfolioSection';
-import AboutAndContact from '@/components/AboutAndContact';
-import Footer from '@/components/Footer';
+import { Suspense } from 'react';
+import StudioExperience from '@/components/StudioExperience';
 
-export default function HomePage() {
+export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar />
-      <main className="flex-1">
-        <HeroSection />
-        <RatingStrip />
-        <ServicesSection />
-        <ProductShowcases />
-        <PortfolioSection />
-        <AboutAndContact />
-      </main>
-      <Footer />
-    </div>
+    <Suspense fallback={<div className="min-h-screen bg-[#0A0B0F]" />}>
+      <StudioExperience />
+    </Suspense>
   );
 }

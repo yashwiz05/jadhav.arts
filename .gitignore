@@ -1,6 +1,7 @@
-node_modules/
-.next/
-coverage/
+node_modules
+/.next
+/.next-dev
+/coverage
 .DS_Store
 *.log
 .env*
